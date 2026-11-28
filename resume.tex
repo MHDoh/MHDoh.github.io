@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{XCharter}
-\usepackage[top=1.3cm,bottom=1.2cm,left=1.5cm,right=1.5cm]{geometry}
+\usepackage[top=0.9cm,bottom=0.8cm,left=1.4cm,right=1.4cm]{geometry}
 \usepackage{microtype}
 \usepackage{enumitem}
 \usepackage{titlesec}
@@ -16,9 +16,9 @@
 \pagestyle{empty}
 
 \titleformat{\section}{\normalsize\bfseries\scshape}{}{0pt}{}[\vspace{-0.75em}{\color{rulegray}\rule{\linewidth}{0.4pt}}]
-\titlespacing*{\section}{0pt}{5pt}{2pt}
+\titlespacing*{\section}{0pt}{4pt}{2pt}
 
-\setlist[itemize]{leftmargin=1.1em,label=\textbullet,nosep,topsep=1pt,itemsep=1pt}
+\setlist[itemize]{leftmargin=1.1em,label=\textbullet,nosep,topsep=1pt,itemsep=0.5pt}
 
 % \entry{left bold}{right}{left italic}{right italic}
 \newcommand{\entry}[4]{%
@@ -39,7 +39,7 @@
 
 \section{Research Interests}
 Machine learning for wireless networks: safe and risk-aware reinforcement learning, multi-timescale O-RAN control,
-uncertainty quantification for resource allocation, and resource-efficient models for the physical layer.
+agentic AI for network control, uncertainty quantification for resource allocation, and resource-efficient models.
 
 \section{Education}
 \entry{Koç University, Istanbul}{Sep 2025 -- Jul 2027 (expected)}
@@ -54,39 +54,37 @@ uncertainty quantification for resource allocation, and resource-efficient model
 \section{Publications}
 \begin{itemize}[leftmargin=2.1em,label={}]
   \item[{[J1]}] \textbf{M.~Hussain}, M.~Adibag, D.~Gurer, G.~Kalem, K.~Serin, and S.~Coleri, ``Resource-Efficient CSI Prediction:
-        A Gated Fusion and Factorized Projection Approach,'' \textit{IEEE Communications Letters}, vol.~30, pp.~1979--1983, 2026.
+        A Gated Fusion and Factorized Projection Approach,'' \textit{IEEE Commun.\ Lett.}, vol.~30, pp.~1979--1983, 2026.
         \href{https://doi.org/10.1109/LCOMM.2026.3691476}{[DOI]}
         \href{https://arxiv.org/abs/2605.06578}{[arXiv]}
         \href{https://github.com/MHDoh/resource-efficient-csi-prediction}{[code]}
-  \item[{[M1]}] \textbf{M.~Hussain}, D.~Gurer, G.~Kalem, and S.~Coleri, ``Risk-Aware Safe Hierarchical Learning for Robust
-        eMBB--URLLC Resource Allocation in O-RAN,'' manuscript in preparation for \textit{IEEE Transactions on Wireless Communications}.
+  \item[{[S1]}] \textbf{M.~Hussain}, D.~Gurer, G.~Kalem, and S.~Coleri, ``Risk-Aware Safe Hierarchical Learning for Robust
+        eMBB--URLLC Resource Allocation in O-RAN,'' submitted to \textit{IEEE Trans.\ Commun.}, 2026.
+        \href{https://arxiv.org/abs/2611.24497}{[arXiv]}
 \end{itemize}
 
 \section{Research Experience}
 \entry{Wireless Networks Laboratory, Koç University}{Istanbul, Türkiye}
       {Graduate Research Assistant, TÜBİTAK 1711 AI-P5G project with Turkcell and Opticoms}{Oct 2025 -- Present}
 \begin{itemize}
-  \item \textbf{Safe hierarchical RL for O-RAN [M1].} Three PPO agents on two O-RAN timescales set slice PRB/power budgets
-        and schedule URLLC and eMBB users; an execution-time safety layer built on conformal demand bounds and conservative
-        channel-rate bounds corrects allocations before they are applied. Versus fixed schedulers: 61\% fewer URLLC deadline
-        misses; worst-user eMBB rate raised from 1.95 to 2.49\,Mbps.
+  \item \textbf{Risk-aware safe hierarchical learning for O-RAN [S1].} An rApp sets slice PRB and power budgets; xApps allocate
+        PRBs and power to URLLC and eMBB users (PPO, CVaR objectives). A safety layer tests each URLLC user with conformal
+        demand bounds and CSI-error-protected rates and repairs allocations. The only evaluated method meeting both the URLLC
+        miss target and the worst-user eMBB rate goal; 64\% lower mean miss ratio than the best baseline.
+  \item \textbf{Agentic AI for the near-RT RIC (ongoing).} A single controller that coordinates several RAN decisions
+        (cell sleep, transmit power, URLLC resources) under service constraints.
   \item \textbf{Lightweight CSI prediction [J1].} GRU encoder with Luong attention, gated fusion, and a factorized output head;
-        26\% fewer parameters and $2.3\times$ the throughput of LinFormer at $-13.84$\,dB NMSE on
-        3GPP TR~38.901 channels.
-  \item \textbf{Applied private-5G control (factory site, Ankara).} Developed a controller package for the project's commercial
-        LiteOn FlexFi gNB that lowers configured transmit power while protecting device connectivity and cell service: a data
-        pipeline over DU statistics, PM counters, and walk-test logs; a guarded neural power selector with NETCONF actuation;
-        and a digital twin that replays recorded walks to compare policies with fixed and rule-based baselines.
-        Evaluated offline and prepared for factory integration.
+        26\% fewer parameters and $2.3\times$ the throughput of LinFormer at $-13.84$\,dB NMSE on 3GPP TR~38.901 channels.
+  \item \textbf{Applied private-5G control (factory site, Ankara).} Controller package for the project's commercial LiteOn FlexFi
+        gNB that lowers transmit power while protecting connectivity and service: data pipeline over DU statistics, PM counters
+        and walk-test logs; guarded neural power selector with NETCONF actuation. Evaluated offline.
 \end{itemize}
 
 \section{Industry Experience}
 \entry{Radiologics}{Remote}{Medical Imaging and AI Intern}{Jul 2025 -- Oct 2025}
 \begin{itemize}
-  \item Built CT segmentation pipelines with nnU-Net v2 for 44 anatomical structures, from DICOM conversion to
-        geometry-preserving export, and L3-centered skeletal-muscle segmentation workflows.
-  \item Trained YOLOX detectors on 50K pediatric radiographs (recall +5--10 points); built a QCT bone-density pipeline with
-        HU-to-BMD calibration validated by Deming regression and Bland--Altman analysis.
+  \item nnU-Net v2 CT segmentation for 44 anatomical structures and L3 skeletal-muscle workflows; YOLOX detectors on 50K
+        pediatric radiographs (recall +5--10 points); QCT bone-density calibration (Deming regression, Bland--Altman).
 \end{itemize}
 \vspace{3pt}
 \entry{Modern Technology Laboratories}{Jeddah, Saudi Arabia}{ML / Embedded Systems Intern}{Aug 2024 -- Sep 2024}
@@ -94,17 +92,30 @@ uncertainty quantification for resource allocation, and resource-efficient model
   \item Deployed a lightweight CNN for crack detection on an ESP32; built PyTorch models for concrete-strength prediction.
 \end{itemize}
 
-\section{Selected Project}
+\section{Projects}
+\entry{Learning-based URLLC resource reservation in O-RAN}{Fall 2026}
+      {Course project, Reinforcement Learning, Koç University}{}
+\begin{itemize}
+  \item How much radio capacity an O-RAN xApp should reserve for URLLC while keeping eMBB users served; benchmarked
+        in simulation against five published methods under strict reliability targets.
+\end{itemize}
+\vspace{3pt}
+\entry{Compact single-lead ECG rhythm classification for wearables}{Fall 2026}
+      {Course project, Koç University}{}
+\begin{itemize}
+  \item Rhythm classification from one ECG lead with a model small enough for wearable microcontrollers (about 12k
+        parameters), evaluated on VitalDB Arrhythmia and PTB-XL against size-matched baselines.
+\end{itemize}
+\vspace{3pt}
 \entry{Edge vision and sensor-monitoring platform}{\href{https://github.com/MHDoh/FYP}{github.com/MHDoh/FYP}}
       {B.Sc.\ senior design project, Bilkent University, in collaboration with KAREL}{}
 \begin{itemize}
-  \item Five task-specific vision models on NVIDIA Jetson with a PyQt5 operator interface; UART ingestion of CO$_2$,
-        temperature, humidity, pressure, and acceleration streams with anomaly detection; Flask/Socket.IO live dashboard.
+  \item Five vision models on NVIDIA Jetson with a PyQt5 interface, UART sensor ingestion, anomaly detection, live dashboard.
 \end{itemize}
 
 \section{Skills}
-\textbf{Programming:} Python, C++, MATLAB, SQL, Bash, Git, Linux, Docker, LaTeX\\
-\textbf{ML:} PyTorch, TensorFlow; PPO, safe/hierarchical RL, conformal prediction, CVaR; GRU/LSTM, Transformers\\
+\textbf{Programming:} Python, C++, MATLAB, SQL, Bash, Git, Linux, Docker, Slurm, LaTeX\\
+\textbf{ML:} PyTorch, TensorFlow; PPO, safe/hierarchical RL, conformal prediction, CVaR; LLM agents (tool calls, LoRA)\\
 \textbf{Wireless:} O-RAN (non-RT/near-RT RIC), 5G SA, NETCONF, QuaDRiGa, 3GPP TR 38.901 channel models\\
 \textbf{Edge and imaging:} NVIDIA Jetson, ESP32, TensorFlow Lite, OpenCV, YOLOX, nnU-Net, SimpleITK\\
 \textbf{Languages:} English, TOEFL iBT 114/120 (R30, L30, S26, W28; May 2025)

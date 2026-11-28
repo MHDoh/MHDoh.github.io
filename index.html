@@ -195,7 +195,7 @@
                   I am a Master's researcher in Electrical and Electronics Engineering at <strong>Koç University</strong> (Istanbul, Türkiye), working in the Wireless Networks Laboratory under the supervision of <strong>Prof. Sinem Coleri</strong>.
                </p>
                <p>
-                  My research lies at the intersection of <strong>Uncertainty-Aware Machine Learning</strong>, <strong>Safe Reinforcement Learning</strong>, and <strong>Next-Generation Wireless Communications (5G-Advanced / 6G & O-RAN)</strong>. I work on resource allocation methods that combine deep reinforcement learning, conformal prediction, risk-sensitive objectives (CVaR), and execution-time safety layers, so that learned controllers keep their service guarantees under traffic and channel uncertainty. My current work is part of the TÜBİTAK 1711 AI-P5G project with Turkcell and Opticoms, which also includes applied work on AI-assisted control of a private 5G network at a factory site.
+                  My research lies at the intersection of <strong>Uncertainty-Aware Machine Learning</strong>, <strong>Safe Reinforcement Learning</strong>, and <strong>Next-Generation Wireless Communications (5G-Advanced / 6G & O-RAN)</strong>. I work on resource allocation methods that combine deep reinforcement learning, conformal prediction, risk-sensitive objectives (CVaR), and execution-time safety layers, so that learned controllers keep their service guarantees under traffic and channel uncertainty. My current work is part of the TÜBİTAK 1711 AI-P5G project with Turkcell and Opticoms, which also includes applied work on AI-assisted control of a private 5G network at a factory site. I am now working on agentic AI for coordinated, safe RAN control.
                </p>
                <p>
                   Between my B.Sc. and M.Sc., I worked as a Medical Imaging and AI intern at <strong>Radiologics</strong>, building CT segmentation and detection pipelines for pediatric and skeletal imaging.
@@ -238,6 +238,10 @@
             <h2 class="section-title"><i class="fa-solid fa-bullhorn"></i> News</h2>
             <div class="card news-card">
                <ul class="news-list">
+                  <li>
+                     <span class="news-date">Nov 2026</span>
+                     <span class="news-text">📝 Our paper <strong>"Risk-Aware Safe Hierarchical Learning for Robust eMBB–URLLC Resource Allocation in O-RAN"</strong> was submitted to <em>IEEE Transactions on Communications</em>. The preprint is on <a href="https://arxiv.org/abs/2611.24497" target="_blank" rel="noopener">arXiv</a>.</span>
+                  </li>
                   <li>
                      <span class="news-date">May 2026</span>
                      <span class="news-text">📄 Our paper <strong>"Resource-Efficient CSI Prediction: A Gated Fusion and Factorized Projection Approach"</strong> was published in <em>IEEE Communications Letters</em>! Check out the <a href="https://ieeexplore.ieee.org/document/11513393" target="_blank" rel="noopener">IEEE Xplore article</a> and <a href="https://github.com/MHDoh/resource-efficient-csi-prediction" target="_blank" rel="noopener">open-source code</a>.</span>
@@ -312,14 +316,41 @@
             <article class="pub-card">
                <div class="pub-header">
                   <h3 class="pub-title">
-                     Risk-Aware Safe Hierarchical Learning for Robust eMBB–URLLC Resource Allocation in O-RAN
+                     <a href="https://arxiv.org/abs/2611.24497" target="_blank" rel="noopener">
+                        Risk-Aware Safe Hierarchical Learning for Robust eMBB–URLLC Resource Allocation in O-RAN
+                     </a>
                   </h3>
                   <div class="pub-authors">
                      <strong>Mohammad Hussain</strong>, Dilara Gurer, Gokhan Kalem, Sinem Coleri
                   </div>
                   <div class="pub-venue">
-                     Manuscript in preparation for <em>IEEE Transactions on Wireless Communications</em>.
+                     Submitted to <span class="venue-badge">IEEE Transactions on Communications</span>, 2026. Preprint: arXiv:2611.24497.
                   </div>
+               </div>
+
+               <p class="pub-abstract">
+                  Joint eMBB and URLLC resource allocation has to meet strict URLLC latency and reliability targets without starving eMBB users, while traffic and channel predictions are uncertain. We propose a risk-aware safe hierarchical learning framework for O-RAN: a non-real-time policy sets slice-level resource-block and power budgets, near-real-time policies allocate resource blocks and power to users, and an execution-time safety layer checks each URLLC user with a test built on conformal demand bounds and rates protected against CSI prediction error, correcting allocations through bounded resource transfers. CVaR objectives focus on the worst-served users. Under nominal load, it is the only evaluated method that meets both the URLLC deadline-miss target and the worst-user eMBB rate criterion, with a <strong>64% lower mean miss ratio</strong> than the best baseline.
+               </p>
+
+               <div class="pub-links">
+                  <a href="https://arxiv.org/abs/2611.24497" target="_blank" rel="noopener" class="pub-btn arxiv">
+                     <span class="arxiv-mini-tag">arXiv</span> 2611.24497
+                  </a>
+                  <button onclick="toggleBibtex('bib-risk2026')" class="pub-btn bibtex">
+                     <i class="fa-solid fa-quote-right"></i> BibTeX
+                  </button>
+               </div>
+
+               <div id="bib-risk2026" class="bibtex-block" style="display: none;">
+<pre><code>@misc{hussain2026risk,
+  title         = {Risk-Aware Safe Hierarchical Learning for Robust {eMBB}--{URLLC} Resource Allocation in {O-RAN}},
+  author        = {Hussain, Mohammad and Gurer, Dilara and Kalem, Gokhan and Coleri, Sinem},
+  year          = {2026},
+  eprint        = {2611.24497},
+  archivePrefix = {arXiv},
+  primaryClass  = {eess.SP},
+  note          = {Submitted to IEEE Transactions on Communications}
+}</code></pre>
                </div>
             </article>
          </section>
@@ -349,6 +380,57 @@
                      <span>QuaDRiGa</span>
                      <span>3GPP TR 38.901</span>
                      <span>MIMO</span>
+                  </div>
+               </div>
+
+               <!-- Ongoing research: agentic near-RT RIC -->
+               <div class="project-card featured">
+                  <div class="project-header">
+                     <span class="project-tag">Ongoing · Research</span>
+                  </div>
+                  <h3>Agentic AI Controller for the Near-RT RIC</h3>
+                  <p>
+                     Ongoing research on agentic AI for the near-RT RIC: a single controller that coordinates several RAN decisions, such as cell sleep, transmit power and URLLC resources, while respecting service constraints. Details will follow with the paper.
+                  </p>
+                  <div class="tech-tags">
+                     <span>Agentic AI</span>
+                     <span>LLMs</span>
+                     <span>O-RAN Near-RT RIC</span>
+                     <span>Energy Efficiency</span>
+                  </div>
+               </div>
+
+               <!-- Course project: URLLC reservation -->
+               <div class="project-card">
+                  <div class="project-header">
+                     <span class="project-tag">Course Project · Reinforcement Learning</span>
+                  </div>
+                  <h3>Learning-Based URLLC Resource Reservation in O-RAN</h3>
+                  <p>
+                     Reinforcement learning course project on how much radio capacity an O-RAN xApp should reserve for URLLC traffic while keeping eMBB users served, benchmarked in simulation against five published methods under strict reliability targets. Details will follow if it is published.
+                  </p>
+                  <div class="tech-tags">
+                     <span>Reinforcement Learning</span>
+                     <span>O-RAN xApp</span>
+                     <span>URLLC / eMBB</span>
+                     <span>PyTorch</span>
+                  </div>
+               </div>
+
+               <!-- Course project: ECG rhythm classification -->
+               <div class="project-card">
+                  <div class="project-header">
+                     <span class="project-tag">Course Project · Medical AI</span>
+                  </div>
+                  <h3>Compact Single-Lead ECG Rhythm Classification for Wearables</h3>
+                  <p>
+                     Course project on rhythm classification from a single ECG lead with a model small enough for wearable microcontrollers (about 12k parameters), evaluated on public clinical datasets (VitalDB Arrhythmia, PTB-XL) against size-matched baselines with patient-grouped cross-validation.
+                  </p>
+                  <div class="tech-tags">
+                     <span>ECG</span>
+                     <span>TinyML</span>
+                     <span>PyTorch</span>
+                     <span>VitalDB / PTB-XL</span>
                   </div>
                </div>
 
@@ -486,7 +568,8 @@
                      </div>
                      <p class="timeline-role">Wireless Networks Laboratory · Advisor: Prof. Sinem Coleri</p>
                      <ul>
-                        <li><strong>Safe hierarchical RL for O-RAN</strong> (manuscript in preparation): three PPO agents on two O-RAN timescales set slice PRB/power budgets and schedule URLLC and eMBB users, with an execution-time safety layer built on conformal demand bounds and conservative channel-rate bounds.</li>
+                        <li><strong>Risk-aware safe hierarchical learning for O-RAN</strong> (submitted to IEEE Transactions on Communications; <a href="https://arxiv.org/abs/2611.24497" target="_blank" rel="noopener">arXiv</a>): an rApp sets slice PRB and power budgets and xApps allocate PRBs and power to URLLC and eMBB users (PPO with CVaR objectives), with an execution-time safety layer that tests each URLLC user using conformal demand bounds and CSI-error-protected rates. The only evaluated method meeting both the URLLC miss target and the worst-user eMBB rate criterion, with a <strong>64%</strong> lower mean miss ratio than the best baseline.</li>
+                        <li><strong>Agentic AI for the near-RT RIC</strong> (ongoing): a single controller that coordinates several RAN decisions under service constraints.</li>
                         <li><strong>Lightweight CSI prediction</strong> (IEEE Communications Letters): GRU encoder with attention, gated feature fusion, and a factorized projection head, reducing parameters by <strong>26%</strong> and increasing inference throughput by <strong>2.3×</strong> over LinFormer while achieving <strong>&minus;13.84 dB NMSE</strong>.</li>
                         <li><strong>Applied private-5G control</strong> (TÜBİTAK 1711 AI-P5G project with Turkcell and Opticoms): developed a controller package for a commercial gNB at a factory site that lowers configured transmit power while protecting device connectivity and cell service, with a digital twin for comparing policies against fixed and rule-based baselines. Evaluated offline and prepared for factory integration.</li>
                      </ul>
