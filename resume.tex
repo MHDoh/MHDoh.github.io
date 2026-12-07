@@ -27,6 +27,12 @@
     \textit{#3} & \textit{#4}
   \end{tabular*}\par}
 
+% \oneline{left}{right}: a single-row heading
+\newcommand{\oneline}[2]{%
+  \noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    #1 & #2
+  \end{tabular*}\par}
+
 \begin{document}
 
 \begin{center}
@@ -70,11 +76,11 @@ agentic AI for network control, uncertainty quantification for resource allocati
   \item \textbf{Risk-aware safe hierarchical learning for O-RAN [S1].} An rApp sets slice PRB and power budgets; xApps allocate
         PRBs and power to URLLC and eMBB users (PPO, CVaR objectives). A safety layer tests each URLLC user with conformal
         demand bounds and CSI-error-protected rates and repairs allocations. The only evaluated method meeting both the URLLC
-        miss target and the worst-user eMBB rate goal; 64\% lower mean miss ratio than the best baseline.
+        miss target and the worst-user eMBB rate goal; \textbf{64\%} lower mean miss ratio than the best baseline.
   \item \textbf{Agentic AI for the near-RT RIC (ongoing).} A single controller that coordinates several RAN decisions
         (cell sleep, transmit power, URLLC resources) under service constraints.
   \item \textbf{Lightweight CSI prediction [J1].} GRU encoder with Luong attention, gated fusion, and a factorized output head;
-        26\% fewer parameters and $2.3\times$ the throughput of LinFormer at $-13.84$\,dB NMSE on 3GPP TR~38.901 channels.
+        \textbf{26\%} fewer parameters and \textbf{\boldmath$2.3\times$} the throughput of LinFormer at \textbf{\boldmath$-13.84$\,dB} NMSE on 3GPP TR~38.901 channels.
   \item \textbf{Applied private-5G control (factory site, Ankara).} Controller package for the project's commercial LiteOn FlexFi
         gNB that lowers transmit power while protecting connectivity and service: data pipeline over DU statistics, PM counters
         and walk-test logs; guarded neural power selector with NETCONF actuation. Evaluated offline.
@@ -83,8 +89,11 @@ agentic AI for network control, uncertainty quantification for resource allocati
 \section{Industry Experience}
 \entry{Radiologics}{Remote}{Medical Imaging and AI Intern}{Jul 2025 -- Oct 2025}
 \begin{itemize}
-  \item nnU-Net v2 CT segmentation for 44 anatomical structures and L3 skeletal-muscle workflows; YOLOX detectors on 50K
-        pediatric radiographs (recall +5--10 points); QCT bone-density calibration (Deming regression, Bland--Altman).
+  \item Packaged nnU-Net v2 inference and volume export for \textbf{44} CT structures; pre-segmented a \textbf{200-case} annotation cohort.
+  \item Image matching that finds the QCT report slice in the source scan and carries it to routine CT (geometric search,
+        registration, NCC): \textbf{99.1\%} of \textbf{765} report pages matched at NCC $\geq 0.95$; clinician-facing review tool.
+  \item Repaired skeletal-muscle masks for a \textbf{90-case} delivery with bounded same-slice gap filling and anatomical exclusions.
+  \item YOLOX detectors on \textbf{50K} pediatric radiographs (recall \textbf{+5--10 points}); quantitative CT bone-density calibration.
 \end{itemize}
 \vspace{3pt}
 \entry{Modern Technology Laboratories}{Jeddah, Saudi Arabia}{ML / Embedded Systems Intern}{Aug 2024 -- Sep 2024}
@@ -93,22 +102,19 @@ agentic AI for network control, uncertainty quantification for resource allocati
 \end{itemize}
 
 \section{Projects}
-\entry{Learning-based URLLC resource reservation in O-RAN}{Fall 2026}
-      {Course project, Reinforcement Learning, Koç University}{}
+\oneline{\textbf{Learning-based URLLC resource reservation in O-RAN} \,·\, \textit{Reinforcement Learning, Koç University}}{Fall 2026}
 \begin{itemize}
   \item How much radio capacity an O-RAN xApp should reserve for URLLC while keeping eMBB users served; benchmarked
         in simulation against five published methods under strict reliability targets.
 \end{itemize}
 \vspace{3pt}
-\entry{Compact single-lead ECG rhythm classification for wearables}{Fall 2026}
-      {Course project, Koç University}{}
+\oneline{\textbf{Compact single-lead ECG rhythm classification for wearables} \,·\, \textit{Course project, Koç University}}{Fall 2026}
 \begin{itemize}
-  \item Rhythm classification from one ECG lead with a model small enough for wearable microcontrollers (about 12k
+  \item Rhythm classification from one ECG lead with a model small enough for wearable microcontrollers (about \textbf{12k}
         parameters), evaluated on VitalDB Arrhythmia and PTB-XL against size-matched baselines.
 \end{itemize}
 \vspace{3pt}
-\entry{Edge vision and sensor-monitoring platform}{\href{https://github.com/MHDoh/FYP}{github.com/MHDoh/FYP}}
-      {B.Sc.\ senior design project, Bilkent University, in collaboration with KAREL}{}
+\oneline{\textbf{Edge vision and sensor-monitoring platform} \,·\, \textit{B.Sc.\ senior project with KAREL, Bilkent}}{\href{https://github.com/MHDoh/FYP}{github.com/MHDoh/FYP}}
 \begin{itemize}
   \item Five vision models on NVIDIA Jetson with a PyQt5 interface, UART sensor ingestion, anomaly detection, live dashboard.
 \end{itemize}
